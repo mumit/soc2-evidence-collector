@@ -1,0 +1,25 @@
+{
+  "stage": "stage-04",
+  "workstream": "platform",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-30T00:00:00Z",
+  "blockers": [],
+  "warnings": [
+    "eslint and @typescript-eslint/* are not in devDependencies; the lint script (npm run lint) will fail until Stage 4a when ESLint is added"
+  ],
+  "pr_summaries_written": [
+    "pipeline/pr-platform.md"
+  ],
+  "local_verification": [
+    "package.json written",
+    "tsconfig.json written",
+    "jest.config.ts written",
+    ".gitignore written",
+    "soc2-collect.config.example.yaml written"
+  ],
+  "system_prompt_hash": "sha256:bb7f99a561e023f4025fb7579d2a3def84453c45008b4aa31248ba9740a9d82f",
+  "model": "claude-sonnet-4-6",
+  "orchestrator": "devteam@0.4.0",
+  "host": "claude-code"
+}

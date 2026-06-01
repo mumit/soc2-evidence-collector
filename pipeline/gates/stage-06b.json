@@ -1,0 +1,24 @@
+{
+  "stage": "stage-06b",
+  "workstream": "qa",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-31T07:50:00Z",
+  "blockers": [],
+  "warnings": [],
+  "audit_method": null,
+  "wcag_level": "AA",
+  "violations": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "components_audited": [],
+  "audit_skipped_reason": "soc2-collect is a pure CLI tool with no browser UI, DOM, or visual components. WCAG / axe-core / pa11y are not applicable. Zero violations by definition.",
+  "approvals": ["auto-skip: no UI workstream"],
+  "system_prompt_hash": "sha256:4f58b94ab318f192a5e91266a81ff00b0a4abc03aec929b9d8ca857880202a67",
+  "model": "claude-sonnet-4-6",
+  "orchestrator": "devteam@0.4.0",
+  "host": "claude-code"
+}

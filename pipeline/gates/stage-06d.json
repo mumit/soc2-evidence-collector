@@ -1,0 +1,40 @@
+{
+  "stage": "stage-06d",
+  "workstream": "verifier",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-31T08:15:00Z",
+  "blockers": [],
+  "warnings": [],
+  "methods_attempted": ["property-based-testing"],
+  "methods_skipped": ["mutation-testing", "formal-verification"],
+  "candidates_inventoried": 4,
+  "property_based": {
+    "tool": "fast-check",
+    "test_files": [
+      "src/tests/property/evidence-store.property.test.ts",
+      "src/tests/property/status-engine.property.test.ts"
+    ],
+    "properties_run": 14,
+    "properties_passed": 14,
+    "properties_failed": 0,
+    "counterexamples_found": 0,
+    "total_random_inputs": 1700,
+    "run_time_ms": 2388,
+    "subjects": [
+      "computeHash (determinism, key-order invariance, mutation sensitivity, array-order sensitivity, output format)",
+      "createRecord (evidence_hash, id, collected_at, hash sensitivity)",
+      "StatusEngine.evaluate (33-control completeness, manual_only invariant, status enumeration)"
+    ]
+  },
+  "mutation": null,
+  "formal": null,
+  "findings_count": 0,
+  "blocking_findings": [],
+  "non_blocking_findings": [],
+  "post_run_verification": "npm test: 184/184 pass (170 unit + 14 property)",
+  "system_prompt_hash": "sha256:b67cf55ca49a708e64aa0944eb4ff8544376911daf19c3622b63f3bec162509f",
+  "model": "claude-sonnet-4-6",
+  "orchestrator": "devteam@0.4.0",
+  "host": "claude-code"
+}

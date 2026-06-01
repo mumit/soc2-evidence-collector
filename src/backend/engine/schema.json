@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EvidenceFile",
+  "type": "object",
+  "required": ["meta", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "started_at",
+        "finished_at",
+        "cli_version",
+        "schema_version",
+        "controls_evaluated",
+        "controls_pass",
+        "controls_partial",
+        "controls_insufficient",
+        "sources_attempted",
+        "sources_failed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": { "type": "string" },
+        "started_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "cli_version": { "type": "string" },
+        "schema_version": { "type": "string" },
+        "controls_evaluated": { "type": "integer", "minimum": 0 },
+        "controls_pass": { "type": "integer", "minimum": 0 },
+        "controls_partial": { "type": "integer", "minimum": 0 },
+        "controls_insufficient": { "type": "integer", "minimum": 0 },
+        "sources_attempted": { "type": "array", "items": { "type": "string" } },
+        "sources_failed": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "timestamp",
+          "collected_at",
+          "control_ids",
+          "evidence_type",
+          "evidence_hash",
+          "raw_data"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" },
+          "timestamp": { "type": "string" },
+          "collected_at": { "type": "string" },
+          "control_ids": { "type": "array", "items": { "type": "string" } },
+          "evidence_type": { "type": "string" },
+          "evidence_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "raw_data": { "type": "object" }
+        }
+      }
+    }
+  }
+}

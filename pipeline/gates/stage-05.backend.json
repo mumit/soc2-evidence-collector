@@ -1,0 +1,30 @@
+{
+  "stage": "stage-05",
+  "workstream": "backend",
+  "host": "claude-code",
+  "orchestrator": "devteam@0.4.0",
+  "track": "full",
+  "status": "PASS",
+  "timestamp": "2026-05-31T07:00:00Z",
+  "blockers": [],
+  "warnings": [
+    "relevantFailed filter in report-writer.ts:116-118 is tautological — every PARTIAL control annotates all failed sources regardless of relevance; misleading but does not affect control verdicts. Deferred to v2.",
+    "sources_failed omits partial-success sources that return errors alongside records — controls with sub-fetch failures show as unexplained gaps in report.md. Deferred to v2 per context.md assumption §10."
+  ],
+  "area": "backend",
+  "approvals": [
+    "dev-backend",
+    "reviewer"
+  ],
+  "changes_requested": [],
+  "escalated_to_principal": false,
+  "required_approvals": 2,
+  "review_shape": "matrix",
+  "blocking_findings_resolved": [
+    "Finding 1 (BLOCKING): --dry-run exit code — fixed in cli.ts:303-310: dry-run now applies same exit-code logic as normal path (exit 1 if PARTIAL/INSUFFICIENT)",
+    "Finding 2 (BLOCKING): GitHub org member role missing — fixed in github.ts: getMembershipForUser called per member; role field added to rawMember with 'unknown' fallback on permission error"
+  ],
+  "post_fix_verification": "npm run build: 0 errors; npm test: 170/170 pass",
+  "system_prompt_hash": "sha256:c9ad707d17aa89d3c6f8f105f06769c933e2b0fa9354d2a4fe04d41c535720f5",
+  "model": "claude-sonnet-4-6"
+}

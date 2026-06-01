@@ -1,0 +1,115 @@
+{
+  "stage": "stage-03b",
+  "workstream": "pm",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-30T00:00:00Z",
+  "blockers": [],
+  "warnings": [
+    "AC-14 scenario references 33 controls (corrected from brief's '29') per OQ-1 resolution in clarification-log.md."
+  ],
+  "criteria_count": 23,
+  "scenarios_count": 23,
+  "criteria_to_scenario_mapping": [
+    {
+      "ac": "AC-1",
+      "scenario": "Collect repository list and branch protection rules from GitHub"
+    },
+    {
+      "ac": "AC-2",
+      "scenario": "Collect PR code-review requirements evidence"
+    },
+    {
+      "ac": "AC-3",
+      "scenario": "Collect GitHub Actions workflow run history"
+    },
+    {
+      "ac": "AC-4",
+      "scenario": "Collect GitHub org membership and access configuration"
+    },
+    {
+      "ac": "AC-5",
+      "scenario": "Collect AWS CloudTrail access-change events"
+    },
+    {
+      "ac": "AC-6",
+      "scenario": "Collect IAM users, roles, policies, MFA, access keys, and password policy"
+    },
+    {
+      "ac": "AC-7",
+      "scenario": "Collect AWS Config rule compliance evaluations"
+    },
+    {
+      "ac": "AC-8",
+      "scenario": "Collect S3 bucket policies and public access block settings"
+    },
+    {
+      "ac": "AC-9",
+      "scenario": "Parse a single local Terraform state file"
+    },
+    {
+      "ac": "AC-10",
+      "scenario": "Recursively scan a directory for Terraform state files"
+    },
+    {
+      "ac": "AC-11",
+      "scenario": "Every evidence record contains all required fields"
+    },
+    {
+      "ac": "AC-12",
+      "scenario": "evidence.json has valid meta block and passes schema validation"
+    },
+    {
+      "ac": "AC-13",
+      "scenario": "Control status is computed correctly based on evidence completeness"
+    },
+    {
+      "ac": "AC-14",
+      "scenario": "All 33 CC controls appear in both output files"
+    },
+    {
+      "ac": "AC-15",
+      "scenario": "report.md has one section per CC control group with status and findings"
+    },
+    {
+      "ac": "AC-16",
+      "scenario": "Output files are written to the specified output directory"
+    },
+    {
+      "ac": "AC-17",
+      "scenario": "CLI accepts a YAML or JSON config file and CLI flags override file values"
+    },
+    {
+      "ac": "AC-18",
+      "scenario": "Failed data source produces a warning and does not abort the run"
+    },
+    {
+      "ac": "AC-19",
+      "scenario": "Progress messages go to stderr; no evidence content is written to stdout"
+    },
+    {
+      "ac": "AC-20",
+      "scenario": "CLI exits with the correct code based on control outcomes"
+    },
+    {
+      "ac": "AC-21",
+      "scenario": "Identical inputs produce identical evidence hashes across runs"
+    },
+    {
+      "ac": "AC-22",
+      "scenario": "--dry-run validates credentials without writing output files"
+    },
+    {
+      "ac": "AC-23",
+      "scenario": "--controls flag restricts collection to specified controls"
+    }
+  ],
+  "all_criteria_mapped": true,
+  "orphan_scenarios": [],
+  "orphan_criteria": [],
+  "drift": false,
+  "system_prompt_hash": "sha256:30f20655bfc4ea61e0dea9f809473771705f73b54d3a9e6b8a9610874f9bda7f",
+  "model": "claude-sonnet-4-6",
+  "orchestrator": "devteam@0.4.0",
+  "host": "claude-code"
+}

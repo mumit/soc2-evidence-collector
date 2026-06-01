@@ -1,0 +1,23 @@
+# soc2-collect configuration file
+# Copy this file to soc2-collect.config.yaml and fill in your values.
+# CLI flags override values in this file.
+
+github:
+  token: ""        # GitHub Personal Access Token (needs read:org, repo scopes)
+  org: ""          # GitHub organization name (e.g. "acme-corp")
+
+aws:
+  region: us-east-1
+  # AWS credentials are read from standard locations:
+  #   - Environment variables (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
+  #   - ~/.aws/credentials file
+  #   - IAM instance profile (if running on EC2)
+  lookback_days: 90  # Days of CloudTrail and workflow history to collect (max 90 for CloudTrail API)
+
+terraform:
+  state_paths:
+    - ./terraform    # Directory to scan recursively for *.tfstate files
+    # - ./path/to/specific.tfstate  # Or specify individual files
+
+output:
+  dir: ./soc2-output  # Output directory; run date is appended automatically

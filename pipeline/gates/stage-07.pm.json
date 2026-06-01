@@ -1,0 +1,25 @@
+{
+  "stage": "stage-07",
+  "workstream": "pm",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-31T07:15:00Z",
+  "blockers": [],
+  "warnings": [
+    "16 of 23 ACs are integration-only (live credentials required) and deferred to a follow-up CI integration pass. This is accepted for a v1 beta: the deferred ACs cover collector I/O that is structurally correct per the reviewed source code and peer-reviewed implementation.",
+    "Two v2 backlog items from peer review: (1) relevantFailed filter in report-writer is tautological; (2) sources_failed omits partial-success sources. Neither affects correctness of control verdicts."
+  ],
+  "pm_signoff": true,
+  "deploy_requested": true,
+  "runbook_referenced": true,
+  "ac_review": {
+    "VERIFIED_unit": [9, 10, 11, 13, 14, 15, 21],
+    "DEFERRED_integration": [1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 17, 18, 19, 20, 22, 23],
+    "BLOCKED": []
+  },
+  "signoff_rationale": "All 170 unit tests pass with 0 failures. The 7 unit-tested ACs cover the core engine (status computation, evidence record structure, deterministic hashing, report rendering) — the logic that all other ACs depend on. The 16 deferred ACs are integration-only; their source implementations passed security review (stage-04b), red-team review (stage-04c), and peer code review (stage-05). Deferral to a CI integration cycle with live credentials is appropriate for a v1 beta release. No blockers to deploy.",
+  "system_prompt_hash": "sha256:a0da809b97a47eea15f9376113dca1f779ca86676e6d85f4caec321f8ecae4ad",
+  "model": "claude-sonnet-4-6",
+  "orchestrator": "devteam@0.4.0",
+  "host": "claude-code"
+}

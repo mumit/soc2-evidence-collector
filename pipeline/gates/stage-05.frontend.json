@@ -1,0 +1,17 @@
+{
+  "stage": "stage-05",
+  "workstream": "frontend",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-30T00:00:00Z",
+  "blockers": [],
+  "warnings": [],
+  "review_shape": "matrix",
+  "required_approvals": 2,
+  "approvals": ["auto-skip: no frontend workstream"],
+  "changes_requested": [],
+  "escalated_to_principal": false,
+  "skip_reason": "No frontend workstream — soc2-collect is a pure CLI tool.",
+  "system_prompt_hash": "sha256:6ebb71830de7506d1414088a2d80ebb361c1c1e305c6682ad6d01ce90908829e",
+  "model": "claude-sonnet-4-6"
+}

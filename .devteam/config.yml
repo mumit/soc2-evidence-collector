@@ -1,0 +1,12 @@
+# ai-dev-team configuration
+#
+# routing.default_host  fallback host for any (stage, role) not matched below
+# routing.roles         per-role overrides; key = role name, value = host name
+# routing.stages        per-stage overrides; key = stage id, takes precedence over roles
+
+routing:
+  default_host: claude-code
+
+pipeline:
+  default_track: full
+  isolation: in-place

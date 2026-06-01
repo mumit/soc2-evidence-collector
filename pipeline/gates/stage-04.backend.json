@@ -1,0 +1,34 @@
+{
+  "stage": "stage-04",
+  "workstream": "backend",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-30T00:00:00Z",
+  "blockers": [],
+  "warnings": [
+    "github-saml-sso evidence type is mapped in control-map.json but not collected in v1 (elevated API scope required). CC6.2 and CC6.3 may show PARTIAL when SAML is the only evidence available."
+  ],
+  "pr_summaries_written": ["pipeline/pr-backend.md"],
+  "local_verification": [
+    "src/backend/types.ts — EvidenceRecord, RunMeta, EvidenceFile, ControlStatus, Collector, CollectorConfig, CollectorResult, CollectorError, ControlManifest, ControlManifestEntry, CCControl interfaces all present",
+    "src/backend/mapping/control-manifest.json — 33 entries CC1.1–CC9.2 verified by hand count",
+    "src/backend/mapping/cc-controls.json — 33 objects with id/group/description fields",
+    "src/backend/mapping/control-map.json — 17 evidence types mapped correctly per design-spec §3.5",
+    "src/backend/engine/evidence-store.ts — sortKeys recursively sorts objects, preserves arrays, computeHash returns 64-char hex; EvidenceStore has add/getAll/count",
+    "src/backend/engine/schema.json — JSON Schema draft-07; evidence_hash pattern ^[0-9a-f]{64}$ enforced; additionalProperties: false on both meta and records items",
+    "src/backend/engine/status-engine.ts — StatusEngine constructor validates manifest vs cc-controls at startup; manual_only→INSUFFICIENT; zero records→INSUFFICIENT; detectFindings checks iam-user-list MFA, s3-public-access-block flags, aws-config-compliance NON_COMPLIANT",
+    "src/backend/config.ts — GITHUB_TOKEN/GITHUB_ORG/AWS_DEFAULT_REGION env vars override file; missing configPath throws; defaults: lookback_days=90, region=us-east-1",
+    "src/backend/collectors/github.ts — implements Collector; paginates repos; 404 on branch protection is skipped not errored; collects branch-protection, pr-review-requirements, github-workflow-runs, github-org-members, outside collaborators",
+    "src/backend/collectors/aws-cloudtrail.ts — implements Collector; iterates 10 event names; paginates LookupEvents per event; timestamp from EventTime.toISOString()",
+    "src/backend/collectors/aws-iam.ts — implements Collector; produces iam-user-list (with MFADevices/AccessKeys arrays), iam-password-policy, iam-role-policies, iam-mfa-status, iam-access-key-age; NoSuchEntityException handled",
+    "src/backend/collectors/aws-config.ts — implements Collector; ResourceNotFoundException/NoSuchConfigRuleException → empty result not error",
+    "src/backend/collectors/aws-s3.ts — implements Collector; NoSuchBucketPolicy → record with policy:null; NoSuchPublicAccessBlockConfiguration → record with all-false settings",
+    "src/backend/collectors/terraform.ts — implements Collector; pure file parser no network; recursively scans directories; skips outputs key; produces terraform-resource per instance",
+    "src/backend/collectors/index.ts — re-exports all 6 collectors and 4 types from types.ts",
+    "src/backend/output/evidence-writer.ts — AJV allErrors:true + ajv-formats; validateFile throws with full AJV error text; write creates outputDir recursively then writes evidence.json",
+    "src/backend/output/report-writer.ts — generate() returns Markdown with header, summary table, optional collection errors section, one H2 per CC group, one H3 per control; distinguishes manual/no-evidence/failed-collector INSUFFICIENT",
+    "src/backend/cli.ts — Commander.js; all flags per spec; Promise.allSettled for collectors; fail-open error records; controls_filter applied post-collection; dry-run exits 0; exit codes 0/1/2 per AC-20"
+  ],
+  "system_prompt_hash": "sha256:1315bce656aecf545fb125e304c761ad2a503f55fefa4a3d1e721027739d7d5f",
+  "model": "claude-sonnet-4-6"
+}

@@ -1,0 +1,19 @@
+{
+  "branch-protection":        ["CC8.1"],
+  "pr-review-requirements":   ["CC8.1", "CC5.2"],
+  "github-workflow-runs":     ["CC8.1", "CC7.1"],
+  "github-org-members":       ["CC6.1", "CC6.3", "CC1.3"],
+  "github-saml-sso":          ["CC6.2", "CC6.3"],
+  "iam-user-list":            ["CC6.1", "CC6.4"],
+  "iam-mfa-status":           ["CC6.1", "CC6.2"],
+  "iam-access-key-age":       ["CC6.1", "CC6.4"],
+  "iam-password-policy":      ["CC6.1", "CC6.3"],
+  "iam-role-policies":        ["CC6.1", "CC6.3", "CC5.2"],
+  "aws-config-compliance":    ["CC4.1", "CC4.2", "CC7.1", "CC7.3", "CC5.2"],
+  "cloudtrail-events":        ["CC6.2", "CC6.4", "CC7.2", "CC7.4", "CC7.5"],
+  "s3-bucket-policy":         ["CC6.5", "CC6.7"],
+  "s3-public-access-block":   ["CC6.5", "CC6.7"],
+  "terraform-resource":       ["CC8.1", "CC5.1", "CC6.6"],
+  "collection-error":         [],
+  "manual-required":          []
+}

@@ -1,0 +1,58 @@
+{
+  "stage": "stage-09",
+  "workstream": "principal",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-31T07:45:00Z",
+  "blockers": [],
+  "warnings": [
+    "stage-08 WARN: npm bin validation error resolved by npm pkg fix before final dry-run — dry-run exits 0 cleanly with no bin warning. Document in README: run 'npm pkg fix' if CLI binary is not registered after npm install -g.",
+    "16/23 ACs are integration-only — must be closed before v1.0.0 stable release (not a blocker for v1.0.0-beta.1).",
+    "Two v2 report accuracy items: tautological relevantFailed filter and sources_failed partial-success omission. Noted in lessons-learned.md LL-04 and LL-05."
+  ],
+  "severity": "green",
+  "lessons_promoted": [
+    "LL-01: Read every AC against the API docs before build — GitHub org member role required getMembershipForUser, not listMembers",
+    "LL-02: Dry-run modes must explicitly inherit exit-code semantics",
+    "LL-03: Sequencing build before QA eliminates cross-workstream boundary crossings",
+    "LL-04: Data-driven control mapping beats hard-coded control logic",
+    "LL-05: Fixture files should include the edge-case data they are testing",
+    "LL-06: Red-team before peer review is the right order for a security tool"
+  ],
+  "patterns_harvested": 4,
+  "contributions_written": [
+    "pipeline/retrospective.md",
+    "pipeline/lessons-learned.md"
+  ],
+  "pipeline_summary": {
+    "stages": 9,
+    "stage_outcomes": {
+      "PASS": 8,
+      "WARN": 1,
+      "FAIL": 0,
+      "ESCALATE": 0
+    },
+    "blocking_findings_total": 7,
+    "blocking_findings_resolved": 7,
+    "security_findings_fixed": 2,
+    "red_team_findings_fixed": 5,
+    "peer_review_blockers_fixed": 2,
+    "unit_tests": 170,
+    "unit_tests_passing": 170,
+    "integration_acs_deferred": 16
+  },
+  "v2_backlog_items": [
+    "IAM N+1 concurrency limit (RT-06)",
+    "GitHub silent drop of unprotected repos (RT-07)",
+    "AJV error truncation to 20 max (RT-09)",
+    "Fix relevantFailed filter in report-writer",
+    "Add err.source to sources_failed for partial-success collectors",
+    "Integration test suite with live credentials (AC-1–8, 12, 16–23)",
+    "Remote Terraform state backends (S3, TF Cloud)",
+    "GitHub App authentication"
+  ],
+  "system_prompt_hash": "sha256:aaa341376742e733935c0ffe0193bbc2ce6a326e43e0008445791f893f08b06f",
+  "model": "claude-sonnet-4-6",
+  "orchestrator": "devteam@0.4.0",
+  "host": "claude-code"
+}

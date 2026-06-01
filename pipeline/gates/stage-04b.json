@@ -1,0 +1,80 @@
+{
+  "stage": "stage-04b",
+  "workstream": "security",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-30T00:00:00Z",
+  "blockers": [],
+  "warnings": [
+    "SEC-06: state_paths path traversal accepted — threat model is local CLI on user-owned machine; .tfstate filter mitigates.",
+    "SEC-07: README must include security warning that evidence.json and report.md are sensitive audit artefacts.",
+    "SEC-08: GitHub rate limit not checked per-batch — acceptable for <50 repo orgs (v2 improvement)."
+  ],
+  "security_approved": true,
+  "veto": false,
+  "triggering_conditions": [
+    "New external API integrations (GitHub REST, AWS SDK v3)",
+    "Credential handling (GitHub PAT, AWS credential chain)",
+    "Sensitive output files (raw_data contains IAM/CloudTrail data)",
+    "Local file parsing (Terraform .tfstate may contain secrets)"
+  ],
+  "findings": [
+    {
+      "id": "SEC-01",
+      "severity": "high",
+      "status": "fixed",
+      "summary": "Terraform attribute secrets (password, secret_string, private_key, etc.) redacted via deny-list in redactAttributes()"
+    },
+    {
+      "id": "SEC-02",
+      "severity": "medium",
+      "status": "fixed",
+      "summary": "Output directory now created with mode 0o700 (owner-only) in both evidence-writer.ts and cli.ts"
+    },
+    {
+      "id": "SEC-03",
+      "severity": "none",
+      "status": "pass",
+      "summary": "Credentials confirmed absent from all log output and raw_data fields"
+    },
+    {
+      "id": "SEC-04",
+      "severity": "none",
+      "status": "pass",
+      "summary": "js-yaml v4 yaml.load() is safe by default (DEFAULT_SAFE_SCHEMA)"
+    },
+    {
+      "id": "SEC-05",
+      "severity": "none",
+      "status": "pass",
+      "summary": "AJV schema is bundled, not user-controlled; no injection surface"
+    },
+    {
+      "id": "SEC-06",
+      "severity": "low",
+      "status": "accepted",
+      "summary": "Path traversal in state_paths — .tfstate filter + local CLI threat model mitigates"
+    },
+    {
+      "id": "SEC-07",
+      "severity": "low",
+      "status": "documentation-required",
+      "summary": "README must warn that evidence.json/report.md are sensitive; output dir now 0o700"
+    },
+    {
+      "id": "SEC-08",
+      "severity": "low",
+      "status": "accepted-v2",
+      "summary": "GitHub rate limit not checked per-batch; acceptable for <50 repo orgs"
+    }
+  ],
+  "fixes_applied": [
+    "src/backend/collectors/terraform.ts: added redactAttributes() with REDACTED_ATTRIBUTE_KEYS deny-list",
+    "src/backend/output/evidence-writer.ts: mkdirSync mode 0o700",
+    "src/backend/cli.ts: mkdirSync mode 0o700"
+  ],
+  "system_prompt_hash": "sha256:1cfa57a6b882444f302ae03f0e9bc13ca50d8b5ca878d2e82c58829a1161652c",
+  "model": "claude-sonnet-4-6",
+  "orchestrator": "devteam@0.4.0",
+  "host": "claude-code"
+}

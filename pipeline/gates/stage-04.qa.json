@@ -1,0 +1,24 @@
+{
+  "stage": "stage-04",
+  "workstream": "qa",
+  "status": "PASS",
+  "track": "full",
+  "timestamp": "2026-05-30T00:00:00Z",
+  "blockers": [],
+  "warnings": [
+    "Integration tests in src/tests/integration/ require live GitHub token and AWS credentials — they are skipped in CI without TEST_GITHUB_TOKEN set.",
+    "ACs 1–8, 12, 16–23 have no unit-test path; they require integration tests with live credentials. These are deferred to a later CI integration pass."
+  ],
+  "pr_summaries_written": [
+    "pipeline/pr-qa.md"
+  ],
+  "local_verification": [
+    "Unit test files written to src/tests/unit/",
+    "Fixture files written to src/tests/fixtures/",
+    "170 tests pass, 0 fail — npm test exits 0"
+  ],
+  "system_prompt_hash": "sha256:695f034a9bd1433d73d57239401a96ae5d5728b47e4a9b98bedc6250a48473a7",
+  "model": "claude-sonnet-4-6",
+  "orchestrator": "devteam@0.4.0",
+  "host": "claude-code"
+}

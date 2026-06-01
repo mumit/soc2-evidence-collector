@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.soc2-output/
+soc2-output/
+.env
+.env.local
+*.tfstate
+.DS_Store
+*.bak
